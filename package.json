@@ -1,0 +1,63 @@
+{
+  "name": "uae-einvoice-engine",
+  "version": "0.1.0",
+  "description": "TypeScript engine for UAE PINT-AE Self-Billing (Self-Billed Invoice 389, Self-Billed Credit Note 261): canonical invoice model, Layer 1-4 validation, VAT/totals calculation, PINT-AE UBL XML generation, and an ERP/POS adapter pattern. Does not implement standard PINT AE Billing (380/381).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohammed Saif Ibrahim",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mohammed-Saif-Ibrahim/uae-einvoice-engine.git"
+  },
+  "homepage": "https://github.com/Mohammed-Saif-Ibrahim/uae-einvoice-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Mohammed-Saif-Ibrahim/uae-einvoice-engine/issues"
+  },
+  "keywords": [
+    "uae",
+    "e-invoicing",
+    "einvoicing",
+    "pint-ae",
+    "self-billing",
+    "peppol",
+    "ubl",
+    "vat",
+    "compliance",
+    "fta",
+    "xml",
+    "invoice"
+  ],
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx examples/run-demo.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "xmlbuilder2": "^3.1.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "tsx": "^4.16.2",
+    "vitest": "^2.0.5",
+    "@types/node": "^22.5.0"
+  }
+}
